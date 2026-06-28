@@ -15,6 +15,10 @@ import CardDetailsPage from '../pages/CardDetailsPage'
 import LearnPage from '../pages/LearnPage'
 import ContentDetailPage from '../pages/ContentDetailPage'
 import AdminContentPage from '../pages/AdminContentPage'
+import AdminLayout from '../components/layout/AdminLayout'
+import AdminDashboardPage from '../pages/AdminDashboardPage'
+import AdminUsersPage from '../pages/AdminUsersPage'
+import AdminAuditPage from '../pages/AdminAuditPage'
 import Loader from '../components/ui/Loader'
 
 function BootGuard() {
@@ -79,6 +83,14 @@ export const router = createBrowserRouter([
         element: <RequireAdmin />,
         children: [
           { path: '/admin/content', element: <AdminContentPage /> },
+          {
+            element: <AdminLayout />,
+            children: [
+              { path: '/admin', element: <AdminDashboardPage /> },
+              { path: '/admin/users', element: <AdminUsersPage /> },
+              { path: '/admin/audit', element: <AdminAuditPage /> },
+            ],
+          },
         ],
       },
 

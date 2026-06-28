@@ -32,16 +32,26 @@ async def db(engine):
 @pytest.fixture
 def mock_redis():
     store: dict = {}
+    counters: dict = {}
+
     r = AsyncMock()
     r.get = AsyncMock(side_effect=lambda k: store.get(k))
     r.set = AsyncMock(side_effect=lambda k, v, ex=None: store.update({k: v}))
     r.delete = AsyncMock(side_effect=lambda k: store.pop(k, None))
-    return r, store
+
+    def _incr(k):
+        counters[k] = counters.get(k, 0) + 1
+        return counters[k]
+
+    r.incr = AsyncMock(side_effect=_incr)
+    r.expire = AsyncMock()  # no-op: counters don't expire in test memory
+
+    return r, store, counters
 
 
 @pytest.fixture
 async def client(db, mock_redis):
-    redis, _ = mock_redis
+    redis, _, _counters = mock_redis
 
     async def _db():
         yield db

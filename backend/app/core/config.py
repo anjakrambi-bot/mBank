@@ -15,5 +15,9 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 7
 
+    # FR-SEC-4: login rate limiting
+    LOGIN_RATE_LIMIT: int = 5          # max attempts per window
+    LOGIN_RATE_WINDOW_SECONDS: int = 300  # 5-minute window
+
 
 settings = Settings()

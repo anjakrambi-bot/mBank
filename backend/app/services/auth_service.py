@@ -14,6 +14,7 @@ from app.core.security import (
     verify_password,
 )
 from app.enums.role import UserRole
+from app.models.audit_log import AuditAction
 from app.models.user import User
 from app.schemas.auth import (
     LoginRequest,
@@ -21,7 +22,7 @@ from app.schemas.auth import (
     RegisterRequest,
     TokenResponse,
 )
-from app.services import account_service
+from app.services import account_service, audit_service
 
 _REFRESH_TTL = settings.REFRESH_TOKEN_EXPIRE_DAYS * 24 * 3600
 
@@ -86,6 +87,7 @@ async def refresh_tokens(
     refresh_token: str,
     db: AsyncSession,
     redis: aioredis.Redis,
+    ip_address: str | None = None,
 ) -> TokenResponse:
     try:
         payload = decode_token(refresh_token)
@@ -104,6 +106,12 @@ async def refresh_tokens(
     if stored_jti != jti:
         # FR-SEC-2: token reuse — revoke entire session family
         await redis.delete(_refresh_key(family_id))
+        await audit_service.log_event(
+            AuditAction.TOKEN_REUSE,
+            actor_id=user_id,
+            ip_address=ip_address,
+            detail=f"family:{family_id}",
+        )
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Token reuse detected — session revoked",

@@ -5,6 +5,7 @@ from app.models.transaction import Transaction
 from app.models.card import Card
 from app.models.content import Article, ArticleMedia
 from app.models.session import RefreshToken
+from app.models.audit_log import AuditLog
 
 __all__ = [
     "MediaAsset",
@@ -15,4 +16,5 @@ __all__ = [
     "Article",
     "ArticleMedia",
     "RefreshToken",
+    "AuditLog",
 ]

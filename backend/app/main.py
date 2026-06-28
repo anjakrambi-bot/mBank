@@ -8,6 +8,7 @@ from app.core.config import settings
 from app.routers import auth
 from app.routers.accounts import admin_router as accounts_admin_router
 from app.routers.accounts import router as accounts_router
+from app.routers.admin import router as admin_router
 from app.routers.cards import account_cards_router, router as cards_router
 from app.routers.content import router as content_router
 from app.routers.transactions import admin_router as transactions_admin_router
@@ -37,4 +38,5 @@ app.include_router(cards_router, prefix="/api/cards", tags=["cards"])
 app.include_router(transactions_router, prefix="/api/transactions", tags=["transactions"])
 app.include_router(accounts_admin_router, prefix="/api/admin", tags=["admin"])
 app.include_router(transactions_admin_router, prefix="/api/admin", tags=["admin"])
+app.include_router(admin_router, prefix="/api/admin", tags=["admin"])
 app.include_router(content_router, prefix="/api/content", tags=["content"])
