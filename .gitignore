@@ -1,0 +1,32 @@
+# secrets
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# uploads (never commit real files)
+backend/media/
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+
+# docs (internal planning docs, not for repo)
+docs/
+
+# IDE
+.DS_Store
+*.log
+.vscode/
+.idea/
